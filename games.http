@@ -1,0 +1,32 @@
+GET http://localhost:5136/games
+
+###
+GET http://localhost:5136/games/4
+
+###
+POST http://localhost:5136/games
+Content-Type: application/json
+// É necessária essa linha vazia pra req funcionar
+
+{
+    "name": "DOOM Eternal",
+    "genre": "FPS",
+    "price": 39.99,
+    "releaseDate": "2020-02-20"
+}
+
+###
+
+PUT http://localhost:5136/games/4
+Content-Type: application/json
+
+{
+    "name": "DOOM Eternal Resenhex",
+    "genre": "FPS",
+    "price": 67.99,
+    "releaseDate": "2024-06-15"
+}
+
+###
+
+DELETE http://localhost:5136/games/2
