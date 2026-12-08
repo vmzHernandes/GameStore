@@ -20,7 +20,12 @@ app.MapGet("/games", () => games);
 
 // GET /games/id
 // O WithName da um nome à rota
-app.MapGet("/games/{id}", (int id) => games.Find(g => g.Id == id)).WithName(GetGameEndpointName);
+app.MapGet("/games/{id}", (int id) => 
+{
+  var game = games.Find(g => g.Id == id);   
+  return game is null ? Results.NotFound() : Results.Ok(game);
+})
+.WithName(GetGameEndpointName);
 
 // POST /games
 app.MapPost("/games", (CreateGameDTO newGame) => {
@@ -37,6 +42,10 @@ app.MapPost("/games", (CreateGameDTO newGame) => {
 app.MapPut("/games/{id}", (int id, UpdateGameDto updatedGame) =>
 {
    int index = games.FindIndex(g => g.Id == id);
+   if (index == -1)
+    {
+        return Results.NotFound();
+    }
    games[index] = new GameDto(
         id,
         updatedGame.Name,
