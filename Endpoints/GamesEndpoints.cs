@@ -16,15 +16,14 @@ namespace GameStore.Endpoints
 
         public static void MapGamesEndpoints(this WebApplication app)
         {
-            // Rota padrão
-            app.MapGet("/", () => "Rota padrão");
+            var group = app.MapGroup("/games");
 
             // GET /games
-            app.MapGet("/games", () => games);
+            group.MapGet("/", () => games);
 
             // GET /games/id
             // O WithName da um nome à rota
-            app.MapGet("/games/{id}", (int id) => 
+            group.MapGet("/{id}", (int id) => 
             {
             var game = games.Find(g => g.Id == id);   
             return game is null ? Results.NotFound() : Results.Ok(game);
@@ -32,7 +31,7 @@ namespace GameStore.Endpoints
             .WithName(GetGameEndpointName);
 
             // POST /games
-            app.MapPost("/games", (CreateGameDTO newGame) => {
+            group.MapPost("/", (CreateGameDTO newGame) => {
                 GameDto game = new(games.Count + 1, newGame.Name, newGame.Genre, newGame.Price, newGame.ReleaseDate);
                 games.Add(game);
                 
@@ -43,7 +42,7 @@ namespace GameStore.Endpoints
             });
 
             // PUT /games/id
-            app.MapPut("/games/{id}", (int id, UpdateGameDto updatedGame) =>
+            group.MapPut("/{id}", (int id, UpdateGameDto updatedGame) =>
             {
             int index = games.FindIndex(g => g.Id == id);
             if (index == -1)
@@ -62,7 +61,7 @@ namespace GameStore.Endpoints
             });
 
             // DELETE /games/id
-            app.MapDelete("/games/{id}", (int id) =>
+            group.MapDelete("/{id}", (int id) =>
             {
                 games.RemoveAll(g => g.Id == id);
                 
