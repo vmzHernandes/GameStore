@@ -1,0 +1,14 @@
+# .NET
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+obj/GameStore.Api.csproj.nuget.dgspec.json
+obj/GameStore.Api.csproj.nuget.g.props
+obj/project.assets.json
+obj/project.nuget.cache
+obj/Debug/net10.0/GameStore.Api.assets.cache
+obj/Debug/net10.0/GameStore.Api.GeneratedMSBuildEditorConfig.editorconfig
