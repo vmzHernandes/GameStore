@@ -12,3 +12,6 @@ obj/project.assets.json
 obj/project.nuget.cache
 obj/Debug/net10.0/GameStore.Api.assets.cache
 obj/Debug/net10.0/GameStore.Api.GeneratedMSBuildEditorConfig.editorconfig
+
+# Personal
+notes.txt
