@@ -13,4 +13,8 @@ builder.Services.AddSqlite<GameStoreContext>(connString);
 
 var app = builder.Build();
 app.MapGamesEndpoints();
+
+// Realiza as Migrations automaticamente sempre que rodar o app
+app.MigrateDB();
+
 app.Run();
