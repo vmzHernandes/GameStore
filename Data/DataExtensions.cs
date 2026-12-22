@@ -16,8 +16,8 @@ namespace GameStore.Data
 
         public static void AddGameStoreDb(this WebApplicationBuilder builder)
         {
-            // Conexão com o SQLite
-            var connString = "Data Source=GameStore.db";
+            // Conexão com o SQLite via appsettings
+            var connString = builder.Configuration.GetConnectionString("GameStore");
             // optionsAction: Delegate que fornece a função a executar após a db ser criada pra popular a db
             builder.Services.AddSqlite<GameStoreContext>(
                 connString, 
